@@ -29,7 +29,7 @@ This setup provides:
 Create these files in your project root:
 
 1. `Dockerfile` (for your Go app)
-2. `docker-compose.yml` (orchestrates all services)
+2. `docker-compose.yml` (orchestrates all services, do add your username password according to you)
 3. `init-mongo.js` (initializes database with sample data)
 4. Update `controller/controller.go` (supports both local and Docker)
 
@@ -48,7 +48,7 @@ docker-compose up -d --build
 Once running, you can access:
 
 - **Your API**: <http://localhost:8080>
-- **MongoDB Admin**: <http://localhost:8081> (admin/admin123)
+- **MongoDB Admin**: <http://localhost:8081> (username/password)
 - **MongoDB Direct**: localhost:27017
 
 ## 🧪 Test Your Setup
@@ -124,12 +124,12 @@ mongogin/
 
 - `MONGO_URI`: Connection string (set automatically in Docker)
 - Local dev: `mongodb://localhost:27017/netflix`
-- Docker: `mongodb://rohanchourasia:Rohan123@mongodb:27017/netflix?authSource=admin`
+- Docker: `mongodb://username:password@mongodb:27017/netflix?authSource=admin`
 
 ### Credentials
 
-- **MongoDB**: rohanchourasia / Rohan123
-- **Mongo Express**: admin / admin123
+- **MongoDB**: username / password
+- **Mongo Express**: username / password
 
 ## 🐛 Troubleshooting
 
@@ -166,13 +166,5 @@ docker-compose restart mongodb
 3. **Easy Cleanup** - Remove containers when done
 4. **Scalable** - Easy to add more services
 5. **Development Friendly** - Hot reload supported
-
-## 🎯 Next Steps
-
-1. Create all the Docker files I provided
-2. Run `docker-compose up --build`
-3. Test the API endpoints
-4. Use Mongo Express to view data visually
-5. Develop your features!
 
 This setup eliminates all MongoDB connection issues and gives you a professional development environment! 🚀
